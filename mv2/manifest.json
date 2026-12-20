@@ -1,0 +1,32 @@
+{
+  "background": {
+    "persistent": true,
+    "scripts": [
+      "stitch.js",
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "网页长截屏"
+  },
+  "description": "自动向下滚动逐屏截图并拼接成长图，点完成自动保存或选择保存位置。适用于360安全浏览器等Chromium内核浏览器。",
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 2,
+  "name": "网页长截屏",
+  "permissions": [
+    "downloads",
+    "storage",
+    "<all_urls>"
+  ],
+  "version": "1.0.0"
+}

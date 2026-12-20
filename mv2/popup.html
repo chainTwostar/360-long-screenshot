@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>长截屏</title>
+<style>
+  body { width: 280px; margin: 0; padding: 16px; font: 14px/1.6 -apple-system, "Microsoft YaHei", sans-serif; color: #1c2330; }
+  h1 { font-size: 16px; margin: 0 0 4px; }
+  p.desc { margin: 0 0 14px; color: #667085; font-size: 12.5px; }
+  button { width: 100%; padding: 10px; border: 0; border-radius: 9px; font-size: 14.5px; cursor: pointer; }
+  #start { background: #2f7cff; color: #fff; font-weight: 600; }
+  #start:disabled { background: #a9c6f5; cursor: default; }
+  .row { display: flex; gap: 8px; margin-top: 8px; }
+  .row button { flex: 1; }
+  #finish { background: #12a150; color: #fff; }
+  #cancel { background: #eef1f6; color: #344054; }
+  label.opt { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; cursor: pointer; }
+  label.opt input { width: 16px; height: 16px; }
+  .fmt { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .fmt select { flex: 1; padding: 6px; border: 1px solid #d0d5dd; border-radius: 7px; }
+  #status { margin-top: 12px; font-size: 12.5px; color: #475467; white-space: pre-wrap; word-break: break-all; }
+  #status.err { color: #c4320a; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <h1>网页长截屏</h1>
+  <p class="desc">自动从页面顶部向下滚动、逐屏截图并拼接成长图。截屏中请勿切换标签页；点页面右下角「完成并保存」可提前结束。</p>
+  <button id="start">开始长截屏</button>
+  <div class="row hidden" id="runningRow">
+    <button id="finish">完成并保存</button>
+    <button id="cancel">取消</button>
+  </div>
+  <label class="opt"><input type="checkbox" id="saveAs"> 每次选择保存位置（关 = 自动存到下载目录）</label>
+  <div class="fmt">
+    <span>格式</span>
+    <select id="format">
+      <option value="png">PNG（清晰，文件大）</option>
+      <option value="jpeg">JPG（文件小）</option>
+    </select>
+  </div>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
