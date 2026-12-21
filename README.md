@@ -1,5 +1,9 @@
 # 网页长截屏插件（360 安全浏览器）
 
+> **360-long-screenshot** is an MIT-licensed full-page screenshot browser extension for the 360 Secure Browser and other China-market browsers that still rely on Manifest V2, where mainstream screenshot extensions no longer work. It ships both an MV2 build (for 360 Secure Browser) and an MV3 build (for modern Chromium, Chrome, and Edge) with auto-scrolling capture, smart stitching, fixed-header deduplication, automatic segmentation for very long pages, and inner scroll-container detection. Everything runs locally — no network requests, no data upload.
+>
+> **Download:** grab the ready-to-install zip from [Releases](https://github.com/chainTwostar/360-long-screenshot/releases), unzip it, and load the unpacked folder in your browser's extension manager (steps below, in Chinese). In the zip the folders are named `mv2-360推荐先装这个` (MV2, try this first on 360) and `mv3-新版内核备用` (MV3 fallback); in this repository the same source lives in `mv2/` and `mv3/`.
+
 打开任意网页，点工具栏图标 →「开始长截屏」，插件会自动从页面顶部向下滚动、逐屏截图并拼接成一张长图。截到页面底部自动保存；中途点页面右下角浮层的「完成并保存」可提前结束并保存已截部分，点「取消」不保存。
 
 保存方式二选一（在弹窗里设置，会记住）：
@@ -11,23 +15,23 @@
 
 ## 装哪个版本？
 
-包里有两个版本，**只装一个**：
+Release 的 zip 包里有两个版本，**只装一个**：
 
 | 文件夹 | 适用 |
 | --- | --- |
-| `mv2` | 360 安全浏览器优先装这个（Manifest V2，360 长期兼容，拼接在常驻后台页完成，最稳） |
-| `mv3` | MV2 装不上/被禁用时换这个（Manifest V3，新版 Chromium 内核；也可装到 Chrome/Edge） |
+| `mv2-360推荐先装这个`（仓库源码在 `mv2/`） | 360 安全浏览器优先装这个（Manifest V2，360 长期兼容，拼接在常驻后台页完成，最稳） |
+| `mv3-新版内核备用`（仓库源码在 `mv3/`） | MV2 装不上/被禁用时换这个（Manifest V3，新版 Chromium 内核；也可装到 Chrome/Edge） |
 
 背景：360 安全浏览器新版已是 Chromium 132+ 内核、支持 MV3 扩展，同时仍保留 MV2 扩展兼容（uBlock Origin 完整版等 MV2 扩展在 360 上仍可安装）。双版本功能完全一致，只是后台实现不同，所以都打包给你，哪个能装用哪个。
 
 ## 安装步骤（360 安全浏览器）
 
-1. 解压 zip，得到 `360-long-screenshot-v1.0.0` 文件夹，放到一个**不会被删**的位置（比如「文档」里）。注意：用「加载已解压扩展」安装后，这个文件夹不能删、不能改名、不能移动，否则插件会失效。
+1. 到 Releases 页下载成品 zip：https://github.com/chainTwostar/360-long-screenshot/releases ，解压得到 `360-long-screenshot-v1.0.0` 文件夹，放到一个**不会被删**的位置（比如「文档」里）。注意：用「加载已解压扩展」安装后，这个文件夹不能删、不能改名、不能移动，否则插件会失效。
 2. 打开 360 安全浏览器，在地址栏输入 `se://extensions` 回车（打不开就输 `chrome://extensions`，或从菜单 → 扩展中心 → 管理扩展进入）。
 3. 打开页面右上角的「开发者模式」开关。
-4. 点「加载已解压的扩展程序」（有的版本叫「加载未打包的扩展程序」），选择 `mv2` 文件夹——要选到**打开就能直接看到 manifest.json 的那一层**。
+4. 点「加载已解压的扩展程序」（有的版本叫「加载未打包的扩展程序」），选择 `mv2-360推荐先装这个` 文件夹——要选到**打开就能直接看到 manifest.json 的那一层**。
 5. 装好后工具栏会出现蓝色「长截屏」图标；没看到就点工具栏的扩展拼图图标，把它固定到工具栏。
-6. 如果第 4 步报错或装上被禁用，删掉它，改选 `mv3` 文件夹重复一遍。
+6. 如果第 4 步报错或装上被禁用，删掉它，改选 `mv3-新版内核备用` 文件夹重复一遍。
 
 > 不提供 .crx 文件：.crx 需要签名打包，未上架商店的 .crx 在很多浏览器上会被拦截或提示程序包无效；解压目录加载是最稳的装法，功能没有任何区别。
 
@@ -60,7 +64,7 @@
 - **缩放与高分屏**：按实际设备像素截图拼接，浏览器缩放 100% 时最准；改过缩放也能截，尺寸按缩放后像素计算。
 - **保存位置对话框没弹出**：确认弹窗里勾选了「每次选择保存位置」；另外 360 自己的下载设置里如果开了「下载前询问保存位置」，关掉插件开关也会弹框，两者叠加，以浏览器设置为准。
 - **装上后图标不见了**：在 `se://extensions` 里确认插件已启用，并把图标固定到工具栏。
-- **更新插件**：下载新版 zip 解压覆盖旧文件夹，然后在扩展管理页点该插件的「重新加载」。
+- **更新插件**：到 https://github.com/chainTwostar/360-long-screenshot/releases 下载新版 zip 解压覆盖旧文件夹，然后在扩展管理页点该插件的「重新加载」。
 
 ## 验证边界（如实说明）
 
